@@ -21,6 +21,10 @@ def main() -> int:
     if not TEXT.strip():
         print("entry text is whitespace only", file=sys.stderr)
         return 1
+    # One headline, one line, and it must be about Bitcoin.
+    if "\n" in TEXT or "Bitcoin" not in TEXT:
+        print("entry must be one line about Bitcoin", file=sys.stderr)
+        return 1
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / "entry.txt"
     out.write_text(TEXT, encoding="utf-8")
